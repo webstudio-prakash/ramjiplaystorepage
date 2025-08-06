@@ -1,0 +1,18 @@
+export const DataSafetySection = () => {
+  return (
+    <div className="px-6 py-4 border-t border-gray-100">
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-lg font-medium text-gray-900">Data Safety</h2>
+        <div className="p-1 bg-[#E7ECEF] rounded-full">
+          <img src="/tabler_arrow-up.svg" alt="Arrow" className="h-5 w-5" />
+        </div>
+      </div>
+      <p className="text-gray-700 text-justify mr-4 text-sm leading-relaxed mb-4">
+        Safety starts with understanding how developers collect and share your
+        data. Data privacy and security practices may vary based on your use,
+        region, and age. The developer provided this information and may update
+        it over time.
+      </p>
+    </div>
+  );
+};

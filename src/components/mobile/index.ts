@@ -1,0 +1,12 @@
+export { StatusBar } from "./StatusBar";
+export { GooglePlayHeader } from "./GooglePlayHeader";
+export { AppHeaderSection } from "./AppHeaderSection";
+export { default as ScreenshotCarousel } from "./ScreenshotCarousel";
+export { AboutSection } from "./AboutSection";
+export { DataSafetySection } from "./DataSafetySection";
+export { default as Detai } from "./Detai";
+export { default as RatingsSection } from "./RatingsSection";
+export { default as ReviewsSection } from "./ReviewsSection";
+export { default as ReviewItem } from "./ReviewItem";
+export { default as SimilarAppsSection } from "./SimilarAppsSection";
+export { default as NavigationBar } from "./NavigationBar";
