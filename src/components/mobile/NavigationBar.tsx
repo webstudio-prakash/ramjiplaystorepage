@@ -41,20 +41,20 @@ export default function NavigationBar() {
   const [activeItem, setActiveItem] = useState("apps");
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 bg-[#EEF9FF] border-t border-gray-200 shadow-lg">
-      <nav className="flex items-center justify-around px-4 py-3">
+    <div className="bg-[#EEF9FF] border-t border-gray-200 shadow-lg mobile-safe-bottom">
+      <nav className="flex items-center justify-around mobile-padding-xs">
         {navItems.map((item) => (
           <button
             key={item.id}
             onClick={() => setActiveItem(item.id)}
-            className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors ${
+            className={`flex flex-col items-center mobile-gap-xs px-2 xs:px-3 py-2 rounded-lg transition-colors touch-manipulation ${
               activeItem === item.id
                 ? "text-blue-600"
                 : "text-gray-500 hover:text-gray-700"
             }`}
           >
-            <Icon icon={item.icon} className="w-6 h-6" />
-            <span className="text-xs font-medium">{item.label}</span>
+            <Icon icon={item.icon} className="mobile-icon-sm" />
+            <span className="mobile-text-xs font-medium">{item.label}</span>
           </button>
         ))}
       </nav>

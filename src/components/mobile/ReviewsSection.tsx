@@ -144,18 +144,18 @@ export default function ReviewsSection() {
         ))}
       </div>
 
-      {/* More reviews / Show less button */}
-      <div className="px-4 py-6 border-t border-gray-100">
+      {/* More reviews / Show less button - Responsive */}
+      <div className="mobile-padding-sm border-t border-gray-100">
         {!showAllReviews ? (
           <button
-            className="text-blue-600 font-medium text-base hover:text-blue-700 transition-colors"
+            className="text-blue-600 font-medium mobile-text-base hover:text-blue-700 transition-colors touch-manipulation"
             onClick={() => setShowAllReviews(true)}
           >
             More reviews
           </button>
         ) : (
           <button
-            className="text-blue-600 font-medium text-base hover:text-blue-700 transition-colors"
+            className="text-blue-600 font-medium mobile-text-base hover:text-blue-700 transition-colors touch-manipulation"
             onClick={handleShowLess}
           >
             Show less

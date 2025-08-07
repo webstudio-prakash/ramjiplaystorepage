@@ -4,25 +4,28 @@ import { GooglePlayIcon } from "../icons/GooglePlayIcon";
 
 export const GooglePlayHeader = () => {
   return (
-    <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-      <div className="flex items-center">
+    <div className="flex items-center justify-between mobile-padding-sm border-b border-gray-100 mobile-safe-top">
+      <div className="flex items-center mobile-gap-sm">
         <GooglePlayIcon />
-        <span className="text-2xl font-medium text-[#5F6368]">Google Play</span>
+        <span className="mobile-heading-md text-[#5F6368]">Google Play</span>
       </div>
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon">
-          <Icon icon="iconamoon:search" className="h-6 w-6 text-gray-600" />
-        </Button>
-        <Button variant="ghost" size="icon">
+      <div className="flex items-center mobile-gap-xs">
+        <Button variant="ghost" size="icon" className="touch-manipulation">
           <Icon
-            icon="material-symbols:info-outline"
-            className="h-6 w-6 text-gray-600"
+            icon="iconamoon:search"
+            className="mobile-icon-sm text-gray-600"
           />
         </Button>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" className="touch-manipulation">
+          <Icon
+            icon="material-symbols:info-outline"
+            className="mobile-icon-sm text-gray-600"
+          />
+        </Button>
+        <Button variant="ghost" size="icon" className="touch-manipulation">
           <Icon
             icon="material-symbols:more-horiz"
-            className="h-6 w-6 text-gray-600"
+            className="mobile-icon-sm text-gray-600"
           />
         </Button>
       </div>

@@ -15,41 +15,33 @@ import {
   NavigationBar,
 } from "./mobile";
 
-// Constants
-import { DEVICE_DIMENSIONS } from "../constants/mobileApp";
-
 interface MobileAppProps {
   onBack?: () => void;
 }
 
 export default function MobileApp({ onBack }: MobileAppProps = {}) {
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-      {/* Back to Main App Button */}
+    <div className="min-h-screen mobile-full-height bg-gray-100 w-full">
+      {/* Back to Main App Button - Only show on larger screens */}
       {onBack && (
         <Button
           onClick={onBack}
           variant="outline"
-          className="absolute top-4 left-4 z-50 bg-white shadow-lg"
+          className="fixed top-4 left-4 z-50 bg-white shadow-lg hidden md:flex"
         >
           ← Back to Main
         </Button>
       )}
 
-      {/* Rectangular Frame */}
-      <div className="relative">
-        <div
-          className="bg-white border border-gray-300 shadow-lg overflow-hidden relative"
-          style={{
-            width: `${DEVICE_DIMENSIONS.FRAME_WIDTH}px`,
-            height: `${DEVICE_DIMENSIONS.FRAME_HEIGHT}px`,
-          }}
-        >
-          {/* Status Bar */}
+      {/* Mobile App Container - Responsive */}
+      <div className="w-full h-full mobile-full-height flex flex-col">
+        {/* Mobile App Frame - Responsive */}
+        <div className="w-full max-w-mobile-xl mx-auto bg-white shadow-lg mobile-full-height flex flex-col relative overflow-hidden">
+          {/* Status Bar - Hidden on mobile for now */}
           {/* <StatusBar /> */}
 
-          {/* App Content */}
-          <div className="h-[calc(100%-120px)] bg-white overflow-y-auto scrollbar-hide">
+          {/* App Content - Scrollable */}
+          <div className="flex-1 bg-white overflow-y-auto scrollbar-hide mobile-safe-area">
             <GooglePlayHeader />
             <AppHeaderSection />
             <ScreenshotCarousel />
@@ -61,7 +53,7 @@ export default function MobileApp({ onBack }: MobileAppProps = {}) {
             <SimilarAppsSection />
           </div>
 
-          {/* Bottom Navigation */}
+          {/* Bottom Navigation - Fixed at bottom */}
           <NavigationBar />
         </div>
       </div>

@@ -33,14 +33,17 @@ export default function ScreenshotCarousel() {
   ];
 
   return (
-    <div className="px-4 py-4 border-t border-gray-100">
-      {/* Screenshots carousel */}
+    <div className="mobile-padding-sm border-t border-gray-100">
+      {/* Screenshots carousel - Responsive */}
       <div className="overflow-x-auto scrollbar-hide">
-        <div className="flex pb-4" style={{ width: "max-content" }}>
+        <div
+          className="flex mobile-gap-sm pb-4"
+          style={{ width: "max-content" }}
+        >
           {screenshots.map((screenshot) => (
-            <div key={screenshot.id} className="flex-shrink-0 w-32">
-              {/* Screenshot */}
-              <div className="w-32 h-64 overflow-hidden rounded-lg shadow-lg">
+            <div key={screenshot.id} className="flex-shrink-0">
+              {/* Screenshot - Responsive sizing */}
+              <div className="w-24 h-48 xs:w-28 xs:h-56 sm:w-32 sm:h-64 overflow-hidden rounded-lg shadow-lg">
                 <img
                   src={screenshot.image}
                   alt={screenshot.description}

@@ -36,43 +36,47 @@ export default function RatingsSection() {
   };
 
   return (
-    <div className="px-7 py-6 border-t border-gray-100">
+    <div className="mobile-padding-sm border-t border-gray-100">
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
-        <h2 className="text-xl font-medium text-gray-900">
-          Ratings and reviews
-        </h2>
+        <h2 className="mobile-heading-sm text-gray-900">Ratings and reviews</h2>
         <div className="p-1 bg-[#E7ECEF] rounded-full">
-          <img src="/tabler_arrow-up.svg" alt="Arrow" className="h-5 w-5" />
+          <img
+            src="/tabler_arrow-up.svg"
+            alt="Arrow"
+            className="mobile-icon-sm"
+          />
         </div>
       </div>
 
       {/* Subtitle */}
-      <p className="text-[#5F6368] text-sm mb-6">
+      <p className="text-[#5F6368] mobile-text-sm mb-4 xs:mb-6">
         Ratings and reviews are verified
       </p>
 
-      {/* Rating Overview */}
-      <div className="flex items-start gap-8">
+      {/* Rating Overview - Responsive Layout */}
+      <div className="flex flex-col xs:flex-row items-start mobile-gap-md xs:mobile-gap-lg">
         {/* Left side - Overall rating */}
-        <div className="flex flex-col items-center">
-          <div className="text-6xl font-medium text-gray-900 mb-2">
+        <div className="flex flex-col items-center w-full xs:w-auto">
+          <div className="text-4xl xs:text-5xl sm:text-6xl font-medium text-gray-900 mb-2">
             {averageRating}
           </div>
           <div className="flex items-center mb-2">
             {renderStars(averageRating)}
           </div>
-          <p className="text-gray-600 text-sm">
+          <p className="text-gray-600 mobile-text-sm">
             {totalReviews.toLocaleString()}
           </p>
         </div>
 
         {/* Right side - Rating distribution */}
-        <div className="flex-1 space-y-2">
+        <div className="flex-1 w-full space-y-2 xs:space-y-2">
           {ratingData.map((item) => (
-            <div key={item.stars} className="flex items-center gap-3">
-              <span className="text-sm text-gray-700 w-2">{item.stars}</span>
-              <div className="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div key={item.stars} className="flex items-center mobile-gap-sm">
+              <span className="mobile-text-sm text-gray-700 w-3">
+                {item.stars}
+              </span>
+              <div className="flex-1 h-2 xs:h-3 bg-gray-200 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
                     item.percentage > 0 ? "bg-[#1A73E8]" : "bg-gray-200"
